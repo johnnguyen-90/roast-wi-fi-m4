@@ -1,13 +1,14 @@
 // One Line, No Mercy: Roast Your Wi-Fi — station M4 entry.
 // Writes exactly one roast line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 // Gate: UTF-8 text, 1 to 180 characters, not only whitespace, single line.
-// The joke in one idea: full bars that deliver nothing, and a router that
-// only honours its promise in the one corner nobody can actually use.
+// The joke in one idea: the router as a bouncer who admits every device
+// in the house except the owner's own laptop — a concrete guest list plus
+// the late twist that the owner alone gets the waiting room, every night.
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "Full bars, zero internet — you are the only network that lies to my face in my own flat. The router works in exactly one corner, and it is not the corner with my desk.";
+  "Full bars, and the router still locks me out — it lets the fridge, the TV and my neighbour's phone in, but my laptop gets the waiting room every single night.";
 
 function outputDir(): string {
   return process.env.MAKEFUN_OUTPUT_DIR || "/output";
@@ -25,7 +26,9 @@ function verifyRoast(text: string): void {
   if (text.includes("\n")) {
     throw new Error("entry must be a single line");
   }
-  // The roast has to actually be about the Wi-Fi betraying its owner.
+  // The roast has to actually be about the Wi-Fi betraying its owner:
+// the router must name itself, the bars must be there, and the owner
+// must be the one device left outside.
   const lower = text.toLowerCase();
   if (!lower.includes("bars") || !lower.includes("router")) {
     throw new Error("entry lost its Wi-Fi specifics");
